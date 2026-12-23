@@ -41,6 +41,14 @@ flowchart LR
 
 The CDC gateway reads each database's change log from a read-only mount and stores nothing. The notebook reads the gateway token through a managed private endpoint, applies the changes with `MERGE`, and only then writes its watermark into the Delta table's own properties. The publisher also hosts the editor files on Azure Static Web Apps, and Fabric loads them into the Sync Hub item. [How a run works](docs/ARCHITECTURE.md#one-run)
 
+## In the Workload Hub
+
+A Fabric administrator uploads the package and activates it for the tenant. Everyone else meets the workload in the Workload Hub, with the **asmDB Sync Hub** item type, the publisher links, a Get started card and an **At a glance** carousel.
+
+![The workload's page in the Fabric Workload Hub: the banner and title, the asmDB Sync Hub item type, publisher support links, a Get started card and the At a glance carousel](docs/images/workload-hub.png)
+
+This capture shows package 1.0.1, published from the asmDB repository. Package 1.1.0 from this repository replaces the banner, the Get started card and the carousel. [Install the workload](docs/INSTALLATION.md)
+
 ## From a database to a Delta table
 
 In a Fabric workspace, choose **New item > asmDB Sync Hub**. The editor lists the premium asmDB databases you can reach and the lakehouses in the workspace. The screenshots come from a reference tenant with example databases.
@@ -85,4 +93,4 @@ A link is **Active**, **Planned** or **Warning** according to its notebook's job
 | Investigate a problem | [Troubleshooting](docs/INSTALLATION.md#troubleshooting) · [Gateway errors](docs/ARCHITECTURE.md#error-vocabulary) |
 | Work on the project | [Run locally and contribute](CONTRIBUTING.md) · [Report an issue](https://github.com/fredgis/asmDBAnalytics/issues/new) · [MIT license](LICENSE) |
 
-The screenshots show the deployed editor in a reference Fabric tenant. The CDC format, the engine and asmDB Cloud live in the [asmDB repository](https://github.com/fredgis/asmDB). [Scope](docs/WORKLOAD.md#scope) · [MIT license](LICENSE)
+The screenshots show the deployed editor in a reference Fabric tenant. A workspace name and a database ID are masked. The CDC format, the engine and asmDB Cloud live in the [asmDB repository](https://github.com/fredgis/asmDB). [Scope](docs/WORKLOAD.md#scope) · [MIT license](LICENSE)
