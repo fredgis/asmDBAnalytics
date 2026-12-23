@@ -11,7 +11,7 @@ python -m pip install -r .\build\requirements-ci.txt
 pwsh .\Verify.ps1
 ```
 
-This runs the same steps as CI: the notebook template tests, `go vet` and `go test` for the gateway, the backend tests and build, the editor type-check and build, and a reference package with a test identity. It contacts no tenant. Never upload the reference package.
+This runs the same steps as CI: the notebook template tests, `go vet` and `go test` for the gateway, the backend tests and build, the editor lint, tests, type-check and build, and a reference package with a test identity. It contacts no tenant. Never upload the reference package.
 
 ## Work on one part
 
@@ -20,7 +20,7 @@ This runs the same steps as CI: the notebook template tests, `go vet` and `go te
 | Notebook template | `python -m pytest tests` | After changing `notebooks/sync_template.py`, run `npm run generate:notebook-template` in `Workload/Backend` and commit both files. A backend test fails if the embedded copy drifts. |
 | CDC gateway | `go test ./...` in `Workload/Gateway` | The process refuses to start on a writable share. The tests cover the read-only check, gaps, torn tails, resets and snapshot pinning. |
 | Backend | `npm ci`, `npm test` in `Workload/Backend` | To run it, copy `.env.example` to `.env`, then `npm run build` and `node --env-file=.env dist/index.js`. |
-| Editor | `npm ci`, `npm run dev` in `Workload/Frontend` | Serves `http://127.0.0.1:60006`. Set `ASMDB_WORKLOAD_API` to your backend for the `/api` proxy. |
+| Editor | `npm ci`, `npm test`, `npm run lint` in `Workload/Frontend` | `npm run dev` serves `http://127.0.0.1:60006`. Set `ASMDB_WORKLOAD_API` to your backend for the `/api` proxy. |
 
 A browser tab is not a Fabric host. Outside an iframe, the development build renders the editor with a stand-in client that returns no token, so you see the layout and the not-configured states, not data. Use an installed item to check sign-in, consent and real data.
 

@@ -83,6 +83,9 @@ jobs:
           cache: npm
           cache-dependency-path: Workload/Frontend/package-lock.json
       - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - name: Test sample decoding, item routing, link storage and the API clients
+        run: npm test
       - name: Type-check and build the editor
         run: npm run build
       - name: Check npm dependencies
