@@ -46,6 +46,8 @@ if (!$PackageOnly) {
     }
     Invoke-Step 'Editor' 'Workload\Frontend' {
         if (!$SkipInstall) { Invoke-Native npm @('ci', '--no-audit', '--no-fund') }
+        Invoke-Native npm @('run', 'lint')
+        Invoke-Native npm @('test')
         Invoke-Native npm @('run', 'build')
     }
 }

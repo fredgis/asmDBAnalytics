@@ -23,7 +23,7 @@ export async function initialize(params: InitParams) {
         }
         if (objectId) {
           workloadClient.page
-            .open({ workloadName, route: `${SYNC_HUB_EDITOR_PATH}/${objectId}` as any })
+            .open({ workloadName, route: { path: `${SYNC_HUB_EDITOR_PATH}/${objectId}` } })
             .catch((error: unknown) => console.error("Navigation error", error));
         }
         return { succeeded: true };
@@ -45,7 +45,7 @@ export async function initialize(params: InitParams) {
             displayName: "About",
             workloadSettingLocation: {
               workloadName,
-              route: `${SYNC_HUB_EDITOR_PATH}-about/${settingsData.item?.objectId ?? ""}` as any,
+              route: `${SYNC_HUB_EDITOR_PATH}-about/${settingsData.item?.objectId ?? ""}`,
             },
           },
         ];

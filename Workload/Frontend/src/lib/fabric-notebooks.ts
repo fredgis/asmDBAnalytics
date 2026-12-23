@@ -151,7 +151,7 @@ export async function deleteNotebook(token: string, workspaceId: string, noteboo
   try {
     await fabricFetch<unknown>(token, itemUrl(workspaceId, notebookId), { method: "DELETE" }, [200, 202, 204]);
   } catch (error) {
-    const code = error instanceof DependencyError ? String((error as { code?: unknown }).code ?? "") : "";
+    const code = error instanceof DependencyError ? String(error.issue.code ?? "") : "";
     if (code === "ItemNotFound" || code === "404") return;
     throw error;
   }
