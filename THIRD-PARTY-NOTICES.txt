@@ -7,8 +7,9 @@ Apache License 2.0), Microsoft Fabric UX theme tokens (@fabric-msft/theme),
 Fluent UI React components and icons (MIT), React (MIT), history (MIT) and
 @msgpack/msgpack (ISC).
 
-Backend: Express (MIT), cors (MIT), express-rate-limit (MIT), jose (MIT),
-zod (MIT), qs (BSD-3-Clause) and the Azure Identity client library (MIT).
+Backend: Express (MIT), cors (MIT), express-rate-limit (MIT), Helmet (MIT),
+jose (MIT), zod (MIT), qs (BSD-3-Clause) and the Azure Identity client library
+(MIT).
 
 CDC gateway: the Go standard library (BSD-3-Clause) and the golang base image
 used to build a static binary. The released image is built FROM scratch.

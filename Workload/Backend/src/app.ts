@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
 import express from "express";
 import cors from "cors";
+import helmet from "helmet";
 import rateLimit from "express-rate-limit";
 import type { AppConfig } from "./config.js";
 import { loadConfig } from "./config.js";
@@ -15,7 +17,11 @@ import { healthRouter } from "./routes/health.js";
 import { errorBody, HttpError } from "./errors.js";
 import { errorMiddleware } from "./http.js";
 
-const VERSION = "0.1.0";
+// package.json ships beside dist/ and Verify.ps1 holds its version to the
+// product version in build/versions.json, so /health cannot drift from it.
+const { version: VERSION } = JSON.parse(
+  readFileSync(new URL("../package.json", import.meta.url), "utf8")
+) as { version: string };
 
 export interface RateLimitOverrides {
   databases?: number;
@@ -82,7 +88,23 @@ export function createApp(options: CreateAppOptions = {}) {
 
   const app = express();
   app.set("trust proxy", 1);
-  app.use(cors({ origin: corsOrigin(config), credentials: true }));
+  // Every response is data for a script: nothing may render or frame it, and
+  // nothing may cache it, token references and change logs included.
+  app.use(
+    helmet({
+      contentSecurityPolicy: {
+        useDefaults: false,
+        directives: { defaultSrc: ["'none'"], frameAncestors: ["'none'"] },
+      },
+      frameguard: { action: "deny" },
+    })
+  );
+  app.use((_req, res, next) => {
+    res.setHeader("Cache-Control", "no-store");
+    next();
+  });
+  // Callers send bearer tokens, never cookies, so CORS grants no credentials.
+  app.use(cors({ origin: corsOrigin(config) }));
   app.use(express.json({ limit: config.requestBodyLimit }));
 
   const auth = fabricAuthMiddleware(config);

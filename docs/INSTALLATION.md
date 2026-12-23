@@ -125,7 +125,7 @@ The infrastructure and backend phases do not set the runtime configuration that 
 
 The backend keeps its copy of the gateway token as an application setting, not a Key Vault reference: the vault accepts private traffic only, and App Service has no private path to it. `ASMDB_WL_ENTRA_CLIENT_SECRET` replaces the managed identity for local development only. [`.env.example`](../Workload/Backend/.env.example) lists every setting.
 
-`https://<backend>.azurewebsites.net/health` returns `{"status":"ok","version":"0.1.0"}` once the backend starts. A missing required setting stops the process before it serves anything.
+`https://<backend>.azurewebsites.net/health` returns `{"status":"ok","version":"0.1.0"}` once the backend starts, with the version from the backend's `package.json`. A missing required setting stops the process before it serves anything.
 
 ## 7. Package
 
