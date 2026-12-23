@@ -19,7 +19,7 @@
     "express": "^4.19.2",
     "express-rate-limit": "^7.5.0",
     "jose": "^6.0.11",
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   },
   "overrides": {
     "qs": "^6.16.0"
