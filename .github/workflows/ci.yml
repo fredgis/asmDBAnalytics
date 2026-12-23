@@ -1,0 +1,109 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  notebook:
+    name: Notebook template
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: build/requirements-ci.txt
+      - run: python -m pip install -r build/requirements-ci.txt
+      - name: Test CDC parsing, collapse, decoding and reseed rules
+        run: python -m pytest tests -q -p no:cacheprovider
+
+  gateway:
+    name: CDC gateway
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: Workload/Gateway
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: Workload/Gateway/go.mod
+          cache: false
+      - run: go vet ./...
+      - run: go test ./...
+      - name: Build the static binary
+        run: CGO_ENABLED=0 go build -trimpath -o "$RUNNER_TEMP/cdc-gateway" .
+
+  backend:
+    name: Backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: Workload/Backend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: Workload/Backend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Test the token broker, sync passthrough and embedded notebook
+        run: npm test
+      - run: npm run build
+      - name: Check npm dependencies
+        run: npm audit --audit-level=high
+
+  editor:
+    name: Editor
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: Workload/Frontend
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: Workload/Frontend/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - name: Type-check and build the editor
+        run: npm run build
+      - name: Check npm dependencies
+        run: npm audit --audit-level=high
+
+  package:
+    name: Workload package
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check manifests and artwork, build a reference package
+        shell: pwsh
+        run: ./Verify.ps1 -PackageOnly -KeepReferencePackage
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: asmDBAnalytics-reference-only-not-for-installation
+          path: |
+            build/check/Org.AsmdbAnalytical.*.nupkg
+            build/check/Org.AsmdbAnalytical.*.nupkg.sha256
+          if-no-files-found: error
+          retention-days: 14

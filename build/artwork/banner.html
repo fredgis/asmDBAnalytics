@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>asmDB Analytical Capabilities README banner</title>
+<link rel="stylesheet" href="artwork.css">
+<style>
+  body {
+    width: 2073px;
+    height: 455px;
+    position: relative;
+    background:
+      radial-gradient(420px 260px at 1300px 214px, rgba(34, 211, 238, 0.11), transparent 70%),
+      radial-gradient(380px 260px at 1860px 214px, rgba(168, 85, 247, 0.16), transparent 70%),
+      radial-gradient(420px 300px at 230px 150px, rgba(34, 211, 238, 0.07), transparent 70%),
+      linear-gradient(90deg, #070b15 0%, #060a13 55%, #0a0817 100%);
+  }
+  .dots {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(rgba(148, 163, 184, 0.16) 1.3px, transparent 1.7px) 0 0 / 28px 28px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 42%, rgba(0, 0, 0, 0.9) 62%, rgba(0, 0, 0, 0.9) 100%);
+  }
+  .hairline {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: linear-gradient(90deg, transparent 0%, rgba(34, 211, 238, 0.15) 35%, rgba(34, 211, 238, 0.7) 70%, rgba(168, 85, 247, 0.85) 100%);
+  }
+  .logo { position: absolute; left: 100px; top: 92px; width: 124px; height: 124px; }
+  .title {
+    position: absolute;
+    left: 252px;
+    top: 64px;
+    font-size: 124px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -2px;
+    color: #f4f7fb;
+  }
+  .subtitle {
+    position: absolute;
+    left: 100px;
+    top: 236px;
+    font-size: 62px;
+    line-height: 1;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+  }
+  .fabric {
+    position: absolute;
+    left: 100px;
+    top: 318px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    font-size: 54px;
+    line-height: 1;
+    color: var(--night-soft);
+  }
+  .fabric img { width: 56px; height: 56px; }
+  .art { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+  <div class="dots"></div>
+  <img class="logo" src="../../Workload/Frontend/public/assets/asmdb-logo.png" alt="">
+  <div class="title">asmDB</div>
+  <div class="subtitle gradient-text">Analytical Capabilities</div>
+  <div class="fabric"><img src="icons/fabric_48_color.svg" alt=""><span>for Microsoft Fabric</span></div>
+
+  <svg class="art" width="2073" height="455" viewBox="0 0 2073 455" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="stream" gradientUnits="userSpaceOnUse" x1="1112" y1="0" x2="1490" y2="0">
+        <stop offset="0" stop-color="#22d3ee"/>
+        <stop offset="1" stop-color="#a855f7"/>
+      </linearGradient>
+      <linearGradient id="cylinder" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#22d3ee"/>
+        <stop offset="1" stop-color="#3b82f6"/>
+      </linearGradient>
+      <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="1080" y1="0" x2="1724" y2="0">
+        <stop offset="0" stop-color="#22d3ee" stop-opacity="0.85"/>
+        <stop offset="1" stop-color="#a855f7" stop-opacity="0.85"/>
+      </linearGradient>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="9" result="blur"/>
+        <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+      </filter>
+      <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="14"/>
+      </filter>
+    </defs>
+
+    <!-- asmDB database -->
+    <g filter="url(#glow)" fill="none" stroke="url(#cylinder)" stroke-width="6" stroke-linecap="round">
+      <path d="M968 152 V276 A52 17 0 0 0 1072 276 V152" fill="rgba(11,18,32,0.9)"/>
+      <ellipse cx="1020" cy="152" rx="52" ry="17" fill="rgba(11,18,32,0.95)"/>
+      <path d="M968 193 A52 17 0 0 0 1072 193"/>
+      <path d="M968 234 A52 17 0 0 0 1072 234"/>
+    </g>
+
+    <!-- wires -->
+    <g stroke="url(#wire)" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M1082 214 H1094"/>
+      <path d="M1506 214 H1540"/>
+      <path d="M1530 204 L1541 214 L1530 224"/>
+      <path d="M1676 214 H1714"/>
+      <path d="M1704 204 L1715 214 L1704 224"/>
+    </g>
+
+    <!-- change log: one bar per committed frame -->
+    <rect x="1096" y="124" width="408" height="180" rx="20" fill="rgba(15,23,42,0.55)" stroke="rgba(148,163,184,0.28)" stroke-width="2"/>
+    <g fill="url(#stream)">
+      <rect x="1112" y="197" width="14" height="34" rx="7"/>
+      <rect x="1138" y="185" width="14" height="58" rx="7"/>
+      <rect x="1164" y="168" width="14" height="92" rx="7"/>
+      <rect x="1190" y="179" width="14" height="70" rx="7"/>
+      <rect x="1216" y="152" width="14" height="124" rx="7"/>
+      <rect x="1242" y="170" width="14" height="88" rx="7"/>
+      <rect x="1268" y="139" width="14" height="150" rx="7"/>
+      <rect x="1294" y="160" width="14" height="108" rx="7"/>
+      <rect x="1320" y="176" width="14" height="76" rx="7"/>
+      <rect x="1346" y="148" width="14" height="132" rx="7"/>
+      <rect x="1372" y="166" width="14" height="96" rx="7"/>
+      <rect x="1398" y="183" width="14" height="62" rx="7"/>
+      <rect x="1424" y="158" width="14" height="112" rx="7"/>
+      <rect x="1450" y="187" width="14" height="54" rx="7"/>
+      <rect x="1476" y="199" width="14" height="30" rx="7"/>
+    </g>
+
+    <!-- generated notebook -->
+    <circle cx="1610" cy="214" r="70" fill="rgba(34,197,94,0.10)" filter="url(#soft)"/>
+    <image href="icons/notebook_64_item.svg" x="1554" y="158" width="112" height="112"/>
+
+    <!-- Delta table in the customer's lakehouse -->
+    <rect x="1724" y="140" width="248" height="148" rx="18" fill="rgba(168,85,247,0.18)" filter="url(#soft)"/>
+    <g>
+      <rect x="1724" y="140" width="248" height="148" rx="18" fill="#0d1424" stroke="rgba(168,85,247,0.65)" stroke-width="2"/>
+      <path d="M1742 140 H1954 A18 18 0 0 1 1972 158 V174 H1724 V158 A18 18 0 0 1 1742 140 Z" fill="rgba(168,85,247,0.30)"/>
+      <image href="icons/lakehouse_64_item.svg" x="1736" y="142" width="30" height="30"/>
+      <rect x="1776" y="151" width="86" height="12" rx="6" fill="rgba(233,213,255,0.55)"/>
+      <g fill="rgba(201,212,227,0.22)">
+        <rect x="1742" y="186" width="58" height="14" rx="7"/>
+        <rect x="1812" y="186" width="74" height="14" rx="7"/>
+        <rect x="1898" y="186" width="56" height="14" rx="7"/>
+        <rect x="1742" y="212" width="58" height="14" rx="7"/>
+        <rect x="1812" y="212" width="74" height="14" rx="7"/>
+        <rect x="1898" y="212" width="56" height="14" rx="7"/>
+      </g>
+      <g fill="rgba(34,211,238,0.75)">
+        <rect x="1742" y="238" width="58" height="14" rx="7"/>
+        <rect x="1812" y="238" width="74" height="14" rx="7"/>
+        <rect x="1898" y="238" width="56" height="14" rx="7"/>
+      </g>
+      <g fill="rgba(34,211,238,0.45)">
+        <rect x="1742" y="264" width="58" height="12" rx="6"/>
+        <rect x="1812" y="264" width="74" height="12" rx="6"/>
+        <rect x="1898" y="264" width="56" height="12" rx="6"/>
+      </g>
+    </g>
+
+    <!-- captions -->
+    <g text-anchor="middle">
+      <g font-size="27" font-weight="600" fill="#dbe4f0">
+        <text x="1020" y="322">asmDB</text>
+        <text x="1301" y="322">Change log</text>
+        <text x="1610" y="322">Fabric notebook</text>
+        <text x="1848" y="322">Delta table</text>
+      </g>
+      <g font-size="22" fill="#8fa3bf">
+        <text x="1020" y="353">premium database</text>
+        <text x="1301" y="353">one frame per commit</text>
+        <text x="1610" y="353">MERGE, then watermark</text>
+        <text x="1848" y="353">in your lakehouse</text>
+      </g>
+    </g>
+  </svg>
+  <div class="hairline"></div>
+</body>
+</html>

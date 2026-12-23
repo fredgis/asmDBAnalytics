@@ -1,0 +1,22 @@
+asmDB Analytical Capabilities uses third-party packages under their own terms.
+The lockfiles in Workload/Frontend and Workload/Backend and Workload/Gateway/go.mod
+list the exact versions.
+
+Editor: the Microsoft Fabric workload client SDK (@ms-fabric/workload-client,
+Apache License 2.0), Microsoft Fabric UX theme tokens (@fabric-msft/theme),
+Fluent UI React components and icons (MIT), React (MIT), history (MIT) and
+@msgpack/msgpack (ISC).
+
+Backend: Express (MIT), cors (MIT), express-rate-limit (MIT), jose (MIT),
+zod (MIT), qs (BSD-3-Clause) and the Azure Identity client library (MIT).
+
+CDC gateway: the Go standard library (BSD-3-Clause) and the golang base image
+used to build a static binary. The released image is built FROM scratch.
+
+Artwork: the Fabric, Notebook and Lakehouse marks in build/artwork/icons and in
+the rendered catalog images come from @fabric-msft/svg-icons, published by
+Microsoft under the MIT license. The asmDB logo belongs to the asmDB project.
+
+Microsoft Fabric, OneLake, Power BI and Azure are trademarks of Microsoft
+Corporation. asmDB Analytical Capabilities is an independent workload, not a
+Microsoft product or certification.

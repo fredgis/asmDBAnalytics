@@ -1,0 +1,6 @@
+{
+  "product": "0.1.0",
+  "fabric": "1.1.0",
+  "manifestSchema": "2.0.0",
+  "uxContract": "1.100"
+}

@@ -1,0 +1,41 @@
+:root {
+  --ink: #0b1324;
+  --ink-soft: #44546a;
+  --paper: #f4f6fb;
+  --night: #060a13;
+  --night-soft: #c9d4e3;
+  --night-muted: #8fa3bf;
+  --cyan: #22d3ee;
+  --violet: #a855f7;
+  --magenta: #d946ef;
+  --active: #22c55e;
+  --planned: #a78bfa;
+  --warning: #f59e0b;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  overflow: hidden;
+  font-family: "Segoe UI Variable Display", "Segoe UI", "Selawik", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+.gradient-text {
+  background: linear-gradient(90deg, var(--cyan), var(--violet));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.logo {
+  display: block;
+  border-radius: 22%;
+  box-shadow: 0 0 0 1px rgba(148, 163, 184, 0.18), 0 10px 30px rgba(6, 10, 19, 0.35);
+}
+
+svg text {
+  font-family: "Segoe UI Variable Display", "Segoe UI", "Selawik", system-ui, sans-serif;
+}

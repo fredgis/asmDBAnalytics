@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>asmDB Analytical Capabilities catalog banner</title>
+<link rel="stylesheet" href="artwork.css">
+<style>
+  /* Fabric draws the workload icon, title and slogan in dark text over the left
+     side. Keep the first 1160 pixels empty so the title stays readable when the
+     page is narrow and the banner is scaled down. */
+  body {
+    width: 1920px;
+    height: 240px;
+    position: relative;
+    background:
+      radial-gradient(340px 170px at 1540px 120px, rgba(34, 211, 238, 0.14), transparent 70%),
+      radial-gradient(300px 170px at 1800px 120px, rgba(168, 85, 247, 0.14), transparent 70%),
+      linear-gradient(90deg, #f7f9fc 0%, #f4f6fb 60%, #eef1fb 100%);
+  }
+  .logo { position: absolute; left: 1166px; top: 64px; width: 112px; height: 112px; box-shadow: 0 8px 22px rgba(11, 19, 36, 0.22); }
+  .art { position: absolute; left: 0; top: 0; }
+</style>
+</head>
+<body>
+  <img class="logo" src="../../Workload/Frontend/public/assets/asmdb-logo.png" alt="">
+  <svg class="art" width="1920" height="240" viewBox="0 0 1920 240" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="stream" gradientUnits="userSpaceOnUse" x1="1432" y1="0" x2="1628" y2="0">
+        <stop offset="0" stop-color="#06b6d4"/>
+        <stop offset="1" stop-color="#9333ea"/>
+      </linearGradient>
+      <linearGradient id="wire" gradientUnits="userSpaceOnUse" x1="1632" y1="0" x2="1692" y2="0">
+        <stop offset="0" stop-color="#9333ea" stop-opacity="0.55"/>
+        <stop offset="1" stop-color="#9333ea" stop-opacity="0.9"/>
+      </linearGradient>
+    </defs>
+    <rect x="1309" y="72" width="2" height="96" rx="1" fill="#cbd5e1"/>
+    <image href="icons/fabric_48_color.svg" x="1336" y="90" width="60" height="60"/>
+    <g fill="url(#stream)">
+      <rect x="1432" y="104" width="12" height="32" rx="6"/>
+      <rect x="1455" y="88.5" width="12" height="63" rx="6"/>
+      <rect x="1478" y="73" width="12" height="94" rx="6"/>
+      <rect x="1501" y="92" width="12" height="56" rx="6"/>
+      <rect x="1524" y="62.5" width="12" height="115" rx="6"/>
+      <rect x="1547" y="82" width="12" height="76" rx="6"/>
+      <rect x="1570" y="69.5" width="12" height="101" rx="6"/>
+      <rect x="1593" y="94" width="12" height="52" rx="6"/>
+      <rect x="1616" y="105.5" width="12" height="29" rx="6"/>
+    </g>
+    <g stroke="url(#wire)" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M1640 120 H1680"/>
+      <path d="M1670 110 L1681 120 L1670 130"/>
+    </g>
+    <g>
+      <rect x="1692" y="64" width="164" height="112" rx="14" fill="#ffffff" stroke="#d6dcef" stroke-width="2"/>
+      <path d="M1706 64 H1842 A14 14 0 0 1 1856 78 V98 H1692 V78 A14 14 0 0 1 1706 64 Z" fill="rgba(147,51,234,0.16)"/>
+      <image href="icons/lakehouse_64_item.svg" x="1697" y="65" width="32" height="32"/>
+      <rect x="1736" y="76" width="54" height="10" rx="5" fill="rgba(147,51,234,0.35)"/>
+      <g fill="#dde3ee">
+        <rect x="1706" y="107" width="38" height="11" rx="5.5"/>
+        <rect x="1752" y="107" width="50" height="11" rx="5.5"/>
+        <rect x="1810" y="107" width="34" height="11" rx="5.5"/>
+      </g>
+      <g fill="rgba(6,182,212,0.75)">
+        <rect x="1706" y="128" width="38" height="11" rx="5.5"/>
+        <rect x="1752" y="128" width="50" height="11" rx="5.5"/>
+        <rect x="1810" y="128" width="34" height="11" rx="5.5"/>
+      </g>
+      <g fill="rgba(6,182,212,0.45)">
+        <rect x="1706" y="149" width="38" height="11" rx="5.5"/>
+        <rect x="1752" y="149" width="50" height="11" rx="5.5"/>
+        <rect x="1810" y="149" width="34" height="11" rx="5.5"/>
+      </g>
+    </g>
+  </svg>
+</body>
+</html>

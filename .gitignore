@@ -1,0 +1,48 @@
+# Dependencies and build output
+node_modules/
+dist/
+build/out/
+build/check/
+build/local/
+*.nupkg
+*.nupkg.sha256
+*.zip
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+
+# Go
+Workload/Gateway/cdc-gateway
+*.exe
+*.test
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# asmdb data files, never sample data in the repository
+*.dat
+*.wal
+*.cdc
+*.ipynb
+
+# Local configuration. deploy.env names one tenant and one subscription, and
+# a backend .env may hold an Entra client secret in development mode.
+/deploy.env
+.env
+.env.*
+!.env.example
+*.local.*
+*.pem
+*.pfx
+
+# Editors and OS
+.vscode/
+.idea/
+*.swp
+*.log
+.DS_Store
+Thumbs.db

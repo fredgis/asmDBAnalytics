@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>asmDB Analytical Capabilities gallery slide</title>
+<link rel="stylesheet" href="artwork.css">
+<style>
+  body {
+    width: 1920px;
+    height: 1080px;
+    position: relative;
+    color: var(--ink);
+    background:
+      radial-gradient(700px 420px at 140px 60px, rgba(34, 211, 238, 0.13), transparent 70%),
+      radial-gradient(760px 460px at 1820px 1040px, rgba(168, 85, 247, 0.13), transparent 70%),
+      linear-gradient(160deg, #f8fafd 0%, #f1f4fa 100%);
+  }
+  header {
+    position: absolute;
+    left: 100px;
+    right: 100px;
+    top: 58px;
+    height: 104px;
+    display: grid;
+    grid-template-columns: 560px 1fr;
+    align-items: center;
+    gap: 40px;
+  }
+  .heading { display: flex; align-items: center; gap: 22px; }
+  .heading .logo { width: 60px; height: 60px; box-shadow: 0 6px 16px rgba(11, 19, 36, 0.2); }
+  h1 { margin: 0; font-size: 60px; line-height: 1; font-weight: 600; letter-spacing: -0.8px; }
+  p { margin: 0; font-size: 30px; line-height: 1.34; color: var(--ink-soft); text-wrap: balance; }
+  .frame {
+    position: absolute;
+    left: 100px;
+    top: 196px;
+    width: 1720px;
+    height: 960px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: #ffffff;
+    box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.10), 0 28px 80px rgba(15, 23, 42, 0.20);
+  }
+  .frame img { position: absolute; display: block; max-width: none; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="heading"><img class="logo" src="../../Workload/Frontend/public/assets/asmdb-logo.png" alt=""><h1 id="title"></h1></div>
+    <p id="caption"></p>
+  </header>
+  <div class="frame"><img id="shot" alt=""></div>
+  <script>
+    (() => {
+      const params = new URLSearchParams(location.search);
+      const [width, height] = JSON.parse(params.get("size"));
+      const [cropLeft, cropTop, cropRight] = JSON.parse(params.get("crop"));
+      const frame = document.querySelector(".frame");
+      const scale = frame.clientWidth / (cropRight - cropLeft);
+      const shot = document.getElementById("shot");
+      document.getElementById("title").textContent = params.get("title");
+      document.getElementById("caption").textContent = params.get("caption");
+      shot.style.width = `${width * scale}px`;
+      shot.style.height = `${height * scale}px`;
+      shot.style.left = `${-cropLeft * scale}px`;
+      shot.style.top = `${-cropTop * scale}px`;
+      shot.onload = () => document.fonts.ready.then(() => { document.body.dataset.ready = "true"; });
+      shot.src = params.get("shot");
+    })();
+  </script>
+</body>
+</html>

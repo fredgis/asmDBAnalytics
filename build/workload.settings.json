@@ -1,0 +1,8 @@
+{
+  "workloadId": "Org.AsmdbAnalytical",
+  "itemName": "SyncHub",
+  "frontendDevPort": 60006,
+  "verifiedDomain": "asmdb.cloud",
+  "frontendUrlPlaceholder": "https://fe.asmdb.cloud",
+  "appIdUriTemplate": "https://asmdb.cloud/fe/be/{WorkloadId}/1"
+}

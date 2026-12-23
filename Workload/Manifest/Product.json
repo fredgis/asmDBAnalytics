@@ -1,0 +1,55 @@
+{
+  "name": "Product",
+  "version": "1.100",
+  "displayName": "asmDB Analytical Capabilities",
+  "fullDisplayName": "asmDB Analytical Capabilities",
+  "description": "Sync premium asmDB databases into lakehouse Delta tables through generated notebooks, and follow each link from Fabric's own run history.",
+  "favicon": "assets/asmdb.png",
+  "icon": { "name": "assets/asmdb.png" },
+  "homePage": {
+    "learningMaterials": [{
+      "title": "Sync a database to a lakehouse",
+      "introduction": "Create a sync link and the notebook that runs it.",
+      "description": "Choose a premium asmDB database and a lakehouse, read the generated PySpark, then run or schedule it in Fabric.",
+      "image": "assets/get-started.png",
+      "link": "https://github.com/fredgis/asmDBAnalytics/blob/main/docs/QUICKSTART.md"
+    }],
+    "newSection": { "customActions": [] },
+    "recommendedItemTypes": ["SyncHub"]
+  },
+  "createExperience": {
+    "description": "Create a Sync Hub to connect premium asmDB databases to lakehouses in this workspace.",
+    "cards": [{
+      "title": "asmDB Sync Hub",
+      "description": "Sync premium asmDB databases into lakehouse Delta tables through generated notebooks.",
+      "icon": { "name": "assets/asmdb.png" },
+      "icon_small": { "name": "assets/asmdb.png" },
+      "availableIn": ["home", "create-hub", "workspace-plus-new", "workspace-plus-new-teams"],
+      "itemType": "SyncHub",
+      "createItemDialogConfig": {
+        "onCreationFailure": { "action": "item.onCreationFailure" },
+        "onCreationSuccess": { "action": "item.onCreationSuccess" }
+      }
+    }]
+  },
+  "productDetail": {
+    "publisher": "asmDB",
+    "slogan": "Premium asmDB databases, analytical in Fabric",
+    "description": "asmDB is a transactional engine that writes a durable change log. This workload turns a premium asmDB database into a Delta table in your lakehouse. It generates a readable PySpark notebook in your workspace, Fabric Spark applies the changes with MERGE, and each link reads Active, Planned or Warning from the notebook's own job history. Your capacity runs the sync; the notebook is yours to read and change.",
+    "image": { "mediaType": 0, "source": "assets/banner.png" },
+    "slideMedia": [
+      { "mediaType": 0, "source": "assets/gallery-sync-links.png" },
+      { "mediaType": 0, "source": "assets/gallery-notebooks.png" },
+      { "mediaType": 0, "source": "assets/gallery-monitoring.png" },
+      { "mediaType": 0, "source": "assets/gallery-theme.png" }
+    ],
+    "supportLink": {
+      "documentation": { "url": "https://github.com/fredgis/asmDBAnalytics/blob/main/docs/INSTALLATION.md" },
+      "certification": { "url": "https://github.com/fredgis/asmDBAnalytics/blob/main/docs/WORKLOAD.md#scope" },
+      "help": { "url": "https://github.com/fredgis/asmDBAnalytics/issues" },
+      "privacy": { "url": "https://github.com/fredgis/asmDBAnalytics/blob/main/docs/INSTALLATION.md#privacy" },
+      "terms": { "url": "https://github.com/fredgis/asmDBAnalytics/blob/main/LICENSE" },
+      "license": { "url": "https://github.com/fredgis/asmDBAnalytics/blob/main/LICENSE" }
+    }
+  }
+}
