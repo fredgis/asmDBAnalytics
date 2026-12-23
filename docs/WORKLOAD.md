@@ -102,7 +102,7 @@ Four details decide whether Fabric accepts a schedule. `localTimeZoneId` is a Wi
 | `manifestSchema` | `2.0.0` | XML manifest format |
 | `uxContract` | `1.100` | Frontend JSON contract |
 
-On pushes and pull requests, [CI](../.github/workflows/ci.yml) runs with read-only repository access and no Azure or Fabric credentials. It tests the notebook template, vets and tests the gateway, tests and builds the backend, lints, tests, type-checks and builds the editor, audits npm dependencies at the high severity threshold and builds a reference package with a test identity. It deploys nothing. [Dependabot](../.github/dependabot.yml) checks npm, Go modules, the gateway's base image, pip and GitHub Actions weekly.
+On pushes and pull requests, [CI](../.github/workflows/ci.yml) runs with read-only repository access and no Azure or Fabric credentials. It tests the notebook template, vets and tests the gateway, tests and builds the backend, lints, tests, type-checks and builds the editor, audits npm dependencies at the high severity threshold and builds a reference package with a test identity. It deploys nothing. [Dependabot](../.github/dependabot.yml) is set up for npm, Go modules, the gateway's base image, pip and GitHub Actions, but opens no pull requests. Raise `open-pull-requests-limit` above 0 to receive weekly updates.
 
 To reproduce CI locally with Node.js 22, Go 1.25 and Python 3.12, from the repository root:
 
