@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import http from "node:http";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import request from "supertest";
@@ -287,6 +288,56 @@ describe("CORS", () => {  // The frontend is served from its own domain and call
   it("refuses the frontend origin when it is not configured", async () => {
     const res = await preflight(frontend, []);
     expect(res.headers["access-control-allow-origin"]).toBeUndefined();
+  });
+
+  it("grants no credentials, because callers send bearer tokens and no cookies", async () => {
+    const res = await preflight(frontend);
+    expect(res.headers["access-control-allow-credentials"]).toBeUndefined();
+  });
+});
+
+describe("response headers", () => {
+  it("keeps a minted CDC token reference out of caches and documents", async () => {
+    const token = await signToken();
+    const app = createApp({ config: testConfig() });
+    const res = await request(app)
+      .post("/api/cdc-token")
+      .set("authorization", `Bearer ${token}`)
+      .send({ instanceId: "db_test123" });
+
+    expect(res.status).toBe(200);
+    expect(res.headers["cache-control"]).toBe("no-store");
+    expect(res.headers["x-content-type-options"]).toBe("nosniff");
+    expect(res.headers["content-security-policy"]).toBe("default-src 'none';frame-ancestors 'none'");
+    expect(res.headers["x-frame-options"]).toBe("DENY");
+    expect(res.headers["x-powered-by"]).toBeUndefined();
+  });
+
+  it("applies to errors and to the change log notebooks read", async () => {
+    const app = createApp({ config: testConfig() });
+    const unauthorized = await request(app).get("/api/databases");
+    const changeLog = await request(app)
+      .get("/api/sync/cdc/db_test123?from=0")
+      .set("authorization", "Bearer gateway-secret");
+
+    expect(unauthorized.status).toBe(401);
+    expect(changeLog.status).toBe(200);
+    for (const res of [unauthorized, changeLog]) {
+      expect(res.headers["cache-control"]).toBe("no-store");
+      expect(res.headers["x-content-type-options"]).toBe("nosniff");
+    }
+  });
+});
+
+describe("health", () => {
+  it("reports the package version", async () => {
+    const { version } = JSON.parse(
+      readFileSync(new URL("../../package.json", import.meta.url), "utf8")
+    ) as { version: string };
+    const res = await request(createApp({ config: testConfig() })).get("/health");
+
+    expect(res.status).toBe(200);
+    expect(res.body).toEqual({ status: "ok", version });
   });
 });
 

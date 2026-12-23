@@ -75,6 +75,8 @@ The watermark is the exception. It lives in the Delta table's own properties, wr
 
 The backend authenticates to Entra with a federated credential on its managed identity. It never falls back to a service identity: if the on-behalf-of exchange fails, the request fails, and asmDB Cloud stays the only authority on who sees which database. Requests are rate limited per client: 60 per minute for databases and lakehouses, 30 for previews, 20 for notebook creation and 240 for `/api/sync`.
 
+Every backend response, errors included, carries `Cache-Control: no-store` and the [Helmet](https://helmetjs.github.io/) security headers, with a `default-src 'none'; frame-ancestors 'none'` content security policy. CORS admits the editor origin and the Fabric and Power BI hosts without credentials: callers send bearer tokens, never cookies.
+
 ## Scheduling a Notebook
 
 The SDK's `itemSchedule` client serves the custom item types a workload declares. A Notebook is a first-party item, so the editor calls the Fabric REST API with a Fabric-audience token:
